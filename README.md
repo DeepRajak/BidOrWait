@@ -6,7 +6,7 @@ A simulated 1 MW / 2 MWh battery on the Great Britain power market buys when ele
 dear. Every morning at **09:15** it has to plan the next day using only what is already known. This project measures, in
 pounds, how much a machine-learning forecast adds over simple rules, and whether the battery should ever sit a day out.
 
-`Python` · `pandas` · `LightGBM` · `SciPy (HiGHS)` · `DuckDB SQL` · `Power BI` · `GitHub Actions` · `Ollama`
+`Python` · `pandas` · `LightGBM` · `SciPy (HiGHS)` · `DuckDB SQL` · `Power BI` · `Streamlit` · `GitHub Actions` · `Ollama`
 
 ![Summary page of the Power BI dashboard](docs/images/dashboard-summary.png)
 
@@ -78,7 +78,8 @@ One week of forecasts against what happened:
 ## Dashboard
 
 A Power BI report in [`powerbi/`](powerbi/README.md) with five pages: summary (shown at the top), forecast quality, one
-battery day, assumptions, and the live test.
+battery day, assumptions, and the live test. The same five pages also run as a web app in [`app/`](app/README.md),
+which can be hosted free on Streamlit Community Cloud.
 
 **Forecast quality:** the error each month, and whether the 80% range held 80% of prices.
 
@@ -153,9 +154,18 @@ Make tomorrow's decision (works after 09:15 UK time):
 .venv\Scripts\python.exe scripts\daily_forward_test.py
 ```
 
-On GitHub, [one workflow](.github/workflows/daily-forward-test.yml) makes that decision every morning and
-[another](.github/workflows/tests.yml) runs the tests on each push. To open the dashboard, see
-[`powerbi/README.md`](powerbi/README.md).
+Open the dashboard in your browser (more in [`app/README.md`](app/README.md)):
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r app\requirements.txt
+```
+
+```powershell
+.venv\Scripts\python.exe -m streamlit run app\dashboard.py --server.address localhost
+```
+
+On GitHub, [a scheduled workflow](.github/workflows/daily-forward-test.yml) makes that decision every morning. To open
+the Power BI dashboard, see [`powerbi/README.md`](powerbi/README.md).
 
 ## Repository layout
 
@@ -165,14 +175,16 @@ BidOrWait/
 ├── notebooks/           The analysis in order, 01 to 09, saved with their outputs
 ├── sql/                 DuckDB checks and an independent rebuild of the model table
 ├── scripts/             Run everything, daily decision, publish check, dashboard setup
-├── tests/               No look-ahead, optimiser, clock changes, question safety
+├── tests/               No look-ahead, optimiser, clock changes, question safety, dashboard figures
 ├── powerbi/             Power BI project with five pages
+├── app/                 The same five pages as a web app (Streamlit)
 ├── models/              Saved model used by the daily decision
 ├── forward_log/         Decisions written down before each auction
 ├── evaluation/          40 test questions and the language model's answers
 ├── outputs/             Result tables and figures
 ├── docs/                Architecture, data, audits and findings
-└── .github/workflows/   Tests and the daily run
+├── .streamlit/          Theme of the web app
+└── .github/workflows/   The daily run
 ```
 
 The downloaded data (`data/`) is not stored in the repository; notebook 1 fetches it.

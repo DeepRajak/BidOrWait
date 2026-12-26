@@ -33,6 +33,7 @@ flowchart TD
 
     subgraph READERS["What people look at"]
         PBI["Power BI"]
+        WEB["Web dashboard"]
         ASK["06 ask the data<br/>local language model and DuckDB"]
     end
 
@@ -42,8 +43,10 @@ flowchart TD
     TABLE --> TRAIN
     NB4 -->|"model_choice.txt"| TRAIN
     OUT --> PBI
+    OUT --> WEB
     OUT --> ASK
     LOG --> PBI
+    LOG --> WEB
     LOG --> ASK
 ```
 
@@ -66,6 +69,9 @@ wait) read the predictions and write `outputs/analysis`. Charts are saved to `ou
 
 **Power BI** (`powerbi/BidOrWait.pbip`) reads seven CSV files: six from `outputs/tables` and the forward log. The data is
 imported, so it changes only on **Refresh**.
+
+**The web dashboard** (`app/`) reads the same files with pandas and draws the same five pages with Streamlit. It uses
+none of the modelling code, so a free host installs only the few packages in `app/requirements.txt`.
 
 **The question feature** loads the same seven files into DuckDB in memory, then switches off file and network access.
 A language model on the same computer (qwen3:4b through Ollama) sees the table descriptions and the question, not the
