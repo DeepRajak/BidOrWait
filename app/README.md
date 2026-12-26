@@ -3,6 +3,8 @@
 The five pages of the [Power BI report](../powerbi/README.md) as a web app, built with Streamlit. It reads the files in
 `outputs/tables` and `forward_log`, so it needs no data download and no key.
 
+**Online:** https://bidorwait-dashboard.streamlit.app
+
 ## Run it on your computer
 
 ```powershell
@@ -28,7 +30,7 @@ GitHub.
 3. Press **Create app**, then **Yup, I have an app**.
 4. Choose this repository, branch `main`, and main file path `app/dashboard.py`.
 5. Under **Advanced settings**, choose Python 3.12. No secrets are needed.
-6. Press **Deploy**, then add the app's address to the main README.
+6. Press **Deploy**.
 
 The host installs only what [`requirements.txt`](requirements.txt) in this folder lists. A free app goes to sleep after
 12 hours without visitors, and the next visitor wakes it.

@@ -8,6 +8,8 @@ pounds, how much a machine-learning forecast adds over simple rules, and whether
 
 `Python` · `pandas` · `LightGBM` · `SciPy (HiGHS)` · `DuckDB SQL` · `Power BI` · `Streamlit` · `GitHub Actions` · `Ollama`
 
+**[Open the live dashboard](https://bidorwait-dashboard.streamlit.app)** (free hosting: if it is asleep, give it a moment to wake)
+
 ![Summary page of the Power BI dashboard](docs/images/dashboard-summary.png)
 
 [Results](#results) · [How it works](#how-it-works) · [Dashboard](#dashboard) ·
@@ -78,8 +80,8 @@ One week of forecasts against what happened:
 ## Dashboard
 
 A Power BI report in [`powerbi/`](powerbi/README.md) with five pages: summary (shown at the top), forecast quality, one
-battery day, assumptions, and the live test. The same five pages also run as a web app in [`app/`](app/README.md),
-which can be hosted free on Streamlit Community Cloud.
+battery day, assumptions, and the live test. The same five pages are [online as a web app](https://bidorwait-dashboard.streamlit.app),
+built with Streamlit; its code is in [`app/`](app/README.md).
 
 **Forecast quality:** the error each month, and whether the 80% range held 80% of prices.
 
@@ -103,7 +105,7 @@ choice that day was not to trade.
 * **The model table was rebuilt in SQL** straight from the raw files and compared value by value
   ([notebook 7](notebooks/07_sql_checks.ipynb)).
 * **A live test has started:** decisions are written down before the auction and scored later. A missed day is never
-  filled in. See [`forward_log`](forward_log/forward_log.csv).
+  filled in. See [`forward_log`](forward_log/forward_log.csv) or the [live test page](https://bidorwait-dashboard.streamlit.app/live).
 
 ## Asking in plain English
 

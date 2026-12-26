@@ -74,7 +74,7 @@ def summary() -> None:
                "then paid at the price that happened.")
     cards(("LightGBM, per MW per year", money(results.loc["LightGBM", "per_year"])),
           ("Gain over 28-day average", money(gain["gbp_per_mw_year"])),
-          ("Share of the perfect-hindsight ceiling", f"{results.loc['LightGBM', 'share']:.1%}"),
+          ("Share of perfect hindsight", f"{results.loc['LightGBM', 'share']:.1%}"),
           ("Days scored", f"{data.days_scored(all_tables['daily']):,}"))
     st.caption(f"95% range of the gain: {money(gain['low_95'])} to {money(gain['high_95'])} per MW per year.")
 
@@ -128,9 +128,10 @@ def forecast() -> None:
 
     st.header("How good are the price forecasts?")
     st.caption("Test period: January 2024 onwards. Error is the average gap between forecast and price, in £ per MWh.")
-    cards(("LightGBM error per MWh (average of months)", money(errors["LightGBM"], 2)),
-          ("28-day average error per MWh (average of months)", money(errors["28-day average"], 2)),
-          ("Prices inside the 80% range (average of months)", f"{data.share_inside_range(accuracy):.1%}"))
+    cards(("LightGBM error", money(errors["LightGBM"], 2)),
+          ("28-day average error", money(errors["28-day average"], 2)),
+          ("Prices inside 80% range", f"{data.share_inside_range(accuracy):.1%}"))
+    st.caption("Each figure is the average of the monthly values.")
 
     st.subheader("Average forecast error by month")
     st.caption("£ per MWh. Lower is better.")
@@ -238,8 +239,8 @@ def live() -> None:
     st.header("Live forward test: decided before the auction, scored afterwards")
     st.caption("Only decisions marked pre_auction count in the figures. Missed days are left out, never filled in "
                "later. The 28-day comparison starts with days logged after 26 December 2026. A few days prove little.")
-    cards(("Decisions made before the auction", f"{figures['decisions']:,}"),
-          ("Of these, days scored so far", f"{figures['scored']:,}"),
+    cards(("Logged before auction", f"{figures['decisions']:,}"),
+          ("Days scored so far", f"{figures['scored']:,}"),
           ("Earned on scored days", money(figures["earned"], 2)),
           ("Gain over 28-day average", money(figures["gain"], 2)))
 
