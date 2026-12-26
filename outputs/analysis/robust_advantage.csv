@@ -1,0 +1,73 @@
+group,slice,rival,days,gain,low,high,reliable
+All,Test period,Copy last week,1079,8396.1,7305.2,9526.0,yes
+All,Test period,28-day average,1079,1241.9,340.0,2150.9,yes
+All,Test period,Linear model,1079,1369.3,725.3,2076.9,yes
+All,Test period,Relearned clock rule,1079,8822.9,7158.7,10693.1,yes
+Year,2024,Copy last week,365,8160.7,6727.3,9697.9,yes
+Year,2024,28-day average,365,2287.4,1194.6,3492.1,yes
+Year,2024,Linear model,365,509.5,-142.5,1197.7,no
+Year,2024,Relearned clock rule,365,4572.0,3106.3,6167.2,yes
+Year,2025,Copy last week,361,6866.8,5309.8,8528.2,yes
+Year,2025,28-day average,361,528.2,-577.4,1659.7,no
+Year,2025,Linear model,361,1182.7,289.5,2040.7,yes
+Year,2025,Relearned clock rule,361,10241.2,7219.6,13362.8,yes
+Year,2026,Copy last week,353,10203.5,7811.9,12712.9,yes
+Year,2026,28-day average,353,890.7,-1211.1,3003.7,no
+Year,2026,Linear model,353,2449.2,834.8,4151.3,yes
+Year,2026,Relearned clock rule,353,11767.8,7938.0,15715.6,yes
+Season,Winter,Copy last week,263,6509.5,4395.3,9034.5,yes
+Season,Winter,28-day average,263,79.4,-1561.9,1548.9,no
+Season,Winter,Linear model,263,-588.9,-1869.0,349.9,no
+Season,Winter,Relearned clock rule,263,6734.7,3736.5,10432.5,yes
+Season,Spring,Copy last week,274,8607.1,6532.4,10920.4,yes
+Season,Spring,28-day average,274,2422.1,667.8,4352.8,yes
+Season,Spring,Linear model,274,1457.0,371.0,2674.0,yes
+Season,Spring,Relearned clock rule,274,11600.2,8503.9,14932.1,yes
+Season,Summer,Copy last week,272,9693.3,7306.8,12216.5,yes
+Season,Summer,28-day average,272,960.5,-620.2,2670.6,no
+Season,Summer,Linear model,272,3013.7,1770.2,4368.3,yes
+Season,Summer,Relearned clock rule,272,10707.5,7723.0,14016.3,yes
+Season,Autumn,Copy last week,270,8712.9,6979.9,10625.5,yes
+Season,Autumn,28-day average,270,1460.1,-471.5,3439.4,no
+Season,Autumn,Linear model,270,1531.1,91.5,3230.4,yes
+Season,Autumn,Relearned clock rule,270,6139.9,2241.1,10722.3,yes
+Weekday,Monday,Copy last week,155,6711.8,4809.3,8723.8,yes
+Weekday,Monday,28-day average,155,1077.3,-190.5,2499.6,no
+Weekday,Monday,Linear model,155,2529.3,973.1,4447.6,yes
+Weekday,Monday,Relearned clock rule,155,9011.3,5719.5,12948.3,yes
+Weekday,Tuesday,Copy last week,156,7894.6,5628.2,10257.0,yes
+Weekday,Tuesday,28-day average,156,289.6,-1682.2,2224.8,no
+Weekday,Tuesday,Linear model,156,1184.1,-547.0,3001.3,no
+Weekday,Tuesday,Relearned clock rule,156,6680.4,3937.1,9840.4,yes
+Weekday,Wednesday,Copy last week,156,7929.0,5786.6,10356.9,yes
+Weekday,Wednesday,28-day average,156,710.2,-1052.3,2516.3,no
+Weekday,Wednesday,Linear model,156,302.9,-933.7,1508.5,no
+Weekday,Wednesday,Relearned clock rule,156,8016.5,5150.8,11213.1,yes
+Weekday,Thursday,Copy last week,155,7681.8,4832.1,11205.1,yes
+Weekday,Thursday,28-day average,155,91.4,-1744.9,1912.2,no
+Weekday,Thursday,Linear model,155,1339.8,-31.6,2693.2,no
+Weekday,Thursday,Relearned clock rule,155,7425.7,4699.1,10473.1,yes
+Weekday,Friday,Copy last week,153,7825.9,5412.7,10353.5,yes
+Weekday,Friday,28-day average,153,1630.2,-833.1,4083.6,no
+Weekday,Friday,Linear model,153,1582.4,-250.8,3282.6,no
+Weekday,Friday,Relearned clock rule,153,8207.9,5127.5,11526.5,yes
+Weekday,Saturday,Copy last week,150,9181.0,6524.3,12047.5,yes
+Weekday,Saturday,28-day average,150,660.9,-908.1,2365.0,no
+Weekday,Saturday,Linear model,150,1973.4,288.1,3994.5,yes
+Weekday,Saturday,Relearned clock rule,150,11374.8,7929.9,15316.4,yes
+Weekday,Sunday,Copy last week,154,11593.5,8311.8,15258.2,yes
+Weekday,Sunday,28-day average,154,4248.9,2273.2,6516.8,yes
+Weekday,Sunday,Linear model,154,699.2,-510.3,1992.5,no
+Weekday,Sunday,Relearned clock rule,154,11151.9,8154.7,14546.9,yes
+Regime,Calm,Copy last week,481,8221.8,6702.5,9836.1,yes
+Regime,Calm,28-day average,481,2024.1,974.0,3081.1,yes
+Regime,Calm,Linear model,481,1056.9,416.6,1745.0,yes
+Regime,Calm,Relearned clock rule,481,7927.3,5789.3,10126.1,yes
+Regime,Normal,Copy last week,333,7947.6,6005.4,9950.2,yes
+Regime,Normal,28-day average,333,1433.4,-161.7,3078.6,no
+Regime,Normal,Linear model,333,1341.6,347.3,2431.1,yes
+Regime,Normal,Relearned clock rule,333,8735.2,6078.3,11672.8,yes
+Regime,Volatile,Copy last week,265,9276.0,6845.4,11874.3,yes
+Regime,Volatile,28-day average,265,-418.5,-2443.6,1597.3,no
+Regime,Volatile,Linear model,265,1971.1,139.9,4013.3,yes
+Regime,Volatile,Relearned clock rule,265,10558.5,5603.1,15755.8,yes

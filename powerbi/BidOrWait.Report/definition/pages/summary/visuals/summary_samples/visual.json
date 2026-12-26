@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "summary_samples",
+  "position": {
+    "x": 652,
+    "y": 450,
+    "z": 8000,
+    "height": 236,
+    "width": 608,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Strategies"
+                    }
+                  },
+                  "Property": "Strategy"
+                }
+              },
+              "queryRef": "Strategies.Strategy",
+              "nativeQueryRef": "Strategy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily results"
+                    }
+                  },
+                  "Property": "GBP per MW per year"
+                }
+              },
+              "queryRef": "Daily results.GBP per MW per year",
+              "nativeQueryRef": "GBP per MW per year",
+              "displayName": "Test, £/MW/yr"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily results"
+                    }
+                  },
+                  "Property": "GBP per MW per year (2023 development)"
+                }
+              },
+              "queryRef": "Daily results.GBP per MW per year (2023 development)",
+              "nativeQueryRef": "GBP per MW per year (2023 development)",
+              "displayName": "2023, £/MW/yr"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily results"
+                    }
+                  },
+                  "Property": "Share of ceiling"
+                }
+              },
+              "queryRef": "Daily results.Share of ceiling",
+              "nativeQueryRef": "Share of ceiling",
+              "displayName": "Share of ceiling"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Daily results"
+                    }
+                  },
+                  "Property": "Days that lost money"
+                }
+              },
+              "queryRef": "Daily results.Days that lost money",
+              "nativeQueryRef": "Days that lost money",
+              "displayName": "Losing days"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Strategies"
+                  }
+                },
+                "Property": "Strategy"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Test period against 2023'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Settings were chosen on 2023, so only the test column is a fair result'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table of results by strategy'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "data_to": "2026-12-23",
+  "test_from": "2024-01-01",
+  "test_days": 1079,
+  "battery": {
+    "power_mw": 1.0,
+    "capacity_mwh": 2.0,
+    "round_trip_efficiency": 0.85,
+    "wear_gbp_per_mwh": 5.0,
+    "max_cycles_per_day": 1.0,
+    "hours": 0.5
+  },
+  "charge_from": "02:30",
+  "discharge_from": "17:00",
+  "results_test": {
+    "Fixed clock rule": {
+      "\u00a3 per MW per year": 13664.4962,
+      "share of ceiling": 0.4023,
+      "days that lost money": 0.3095,
+      "days not traded": 0.0,
+      "worst day (\u00a3)": -180.1125,
+      "cycles per day": 1.0,
+      "profit from best 5% of days": 0.3571
+    },
+    "Copy last week": {
+      "\u00a3 per MW per year": 16484.4478,
+      "share of ceiling": 0.4854,
+      "days that lost money": 0.2632,
+      "days not traded": 0.0028,
+      "worst day (\u00a3)": -246.3339,
+      "cycles per day": 0.989,
+      "profit from best 5% of days": 0.3174
+    },
+    "28-day average": {
+      "\u00a3 per MW per year": 23638.6715,
+      "share of ceiling": 0.696,
+      "days that lost money": 0.1344,
+      "days not traded": 0.0,
+      "worst day (\u00a3)": -95.8857,
+      "cycles per day": 1.0,
+      "profit from best 5% of days": 0.2496
+    },
+    "Linear model": {
+      "\u00a3 per MW per year": 23511.2527,
+      "share of ceiling": 0.6923,
+      "days that lost money": 0.1362,
+      "days not traded": 0.0009,
+      "worst day (\u00a3)": -177.1621,
+      "cycles per day": 0.9982,
+      "profit from best 5% of days": 0.2469
+    },
+    "LightGBM": {
+      "\u00a3 per MW per year": 24880.5664,
+      "share of ceiling": 0.7326,
+      "days that lost money": 0.1307,
+      "days not traded": 0.0046,
+      "worst day (\u00a3)": -53.3831,
+      "cycles per day": 0.988,
+      "profit from best 5% of days": 0.2377
+    },
+    "LightGBM cautious": {
+      "\u00a3 per MW per year": 4518.6945,
+      "share of ceiling": 0.133,
+      "days that lost money": 0.0028,
+      "days not traded": 0.8869,
+      "worst day (\u00a3)": -143.6862,
+      "cycles per day": 0.0961,
+      "profit from best 5% of days": 0.7063
+    },
+    "Perfect hindsight": {
+      "\u00a3 per MW per year": 33962.4284,
+      "share of ceiling": 1.0,
+      "days that lost money": 0.0,
+      "days not traded": 0.0037,
+      "worst day (\u00a3)": 0.0,
+      "cycles per day": 0.9879,
+      "profit from best 5% of days": 0.1922
+    }
+  },
+  "forecast_value": [
+    {
+      "comparison": "LightGBM minus 28-day average",
+      "gbp_per_mw_year": 1241.9,
+      "low_95": 340.0,
+      "high_95": 2150.9,
+      "reliable": "yes"
+    },
+    {
+      "comparison": "LightGBM minus Copy last week",
+      "gbp_per_mw_year": 8396.1,
+      "low_95": 7305.2,
+      "high_95": 9526.0,
+      "reliable": "yes"
+    },
+    {
+      "comparison": "LightGBM minus Linear model",
+      "gbp_per_mw_year": 1369.3,
+      "low_95": 725.3,
+      "high_95": 2076.9,
+      "reliable": "yes"
+    },
+    {
+      "comparison": "Linear model minus 28-day average",
+      "gbp_per_mw_year": -127.4,
+      "low_95": -1234.1,
+      "high_95": 914.2,
+      "reliable": "no"
+    },
+    {
+      "comparison": "28-day average minus Copy last week",
+      "gbp_per_mw_year": 7154.2,
+      "low_95": 6104.5,
+      "high_95": 8292.8,
+      "reliable": "yes"
+    },
+    {
+      "comparison": "Copy last week minus Fixed clock rule",
+      "gbp_per_mw_year": 2820.0,
+      "low_95": 776.7,
+      "high_95": 5021.3,
+      "reliable": "yes"
+    },
+    {
+      "comparison": "LightGBM minus LightGBM cautious",
+      "gbp_per_mw_year": 20361.9,
+      "low_95": 18022.2,
+      "high_95": 22914.2,
+      "reliable": "yes"
+    },
+    {
+      "comparison": "Perfect hindsight minus LightGBM",
+      "gbp_per_mw_year": 9081.9,
+      "low_95": 8406.6,
+      "high_95": 9814.6,
+      "reliable": "yes"
+    }
+  ],
+  "threshold_gbp": 0,
+  "threshold_test_gbp_per_year": 24880.566415284826,
+  "threshold_test_gain": {
+    "gbp_per_mw_year": 0.0,
+    "low_95": 0.0,
+    "high_95": 0.0
+  },
+  "perfect_waiting_gbp_per_year": 664.0438919637857,
+  "threshold_test_days_waited": 0.0,
+  "expected_vs_actual_share": 1.0595575726989888,
+  "mae_test": {
+    "Copy last week": 27.909313407476063,
+    "28-day average": 22.582479328435024,
+    "Linear model": 20.928988249817884,
+    "LightGBM": 17.536113573387667
+  },
+  "coverage_test": 0.8047381835032438
+}

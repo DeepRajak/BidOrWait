@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "summary_worth",
+  "position": {
+    "x": 20,
+    "y": 450,
+    "z": 7000,
+    "height": 236,
+    "width": 620,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forecast value"
+                    }
+                  },
+                  "Property": "Comparison"
+                }
+              },
+              "queryRef": "Forecast value.Comparison",
+              "nativeQueryRef": "Comparison"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forecast value"
+                    }
+                  },
+                  "Property": "Difference (GBP per MW per year)"
+                }
+              },
+              "queryRef": "Forecast value.Difference (GBP per MW per year)",
+              "nativeQueryRef": "Difference (GBP per MW per year)",
+              "displayName": "£ per MW per year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forecast value"
+                    }
+                  },
+                  "Property": "95% range, low"
+                }
+              },
+              "queryRef": "Forecast value.95% range, low",
+              "nativeQueryRef": "95% range, low",
+              "displayName": "95% low"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forecast value"
+                    }
+                  },
+                  "Property": "95% range, high"
+                }
+              },
+              "queryRef": "Forecast value.95% range, high",
+              "nativeQueryRef": "95% range, high",
+              "displayName": "95% high"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forecast value"
+                    }
+                  },
+                  "Property": "Reliable difference?"
+                }
+              },
+              "queryRef": "Forecast value.Reliable difference?",
+              "nativeQueryRef": "Reliable difference?",
+              "displayName": "Reliable?"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Forecast value"
+                  }
+                },
+                "Property": "Difference (GBP per MW per year)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Is the difference real?'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'If the 95% range includes zero, there is no reliable difference'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table of differences between strategies with 95 percent ranges'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

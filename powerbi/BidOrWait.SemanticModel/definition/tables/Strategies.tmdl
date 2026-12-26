@@ -1,0 +1,38 @@
+/// The six ways of deciding, in display order.
+table Strategies
+	lineageTag: 33b0460a-cd14-56f4-ade4-736c71b069b9
+
+	column Strategy
+		dataType: string
+		lineageTag: 4a57cad6-f21e-5c28-9cd8-d9070d4df463
+		summarizeBy: none
+		sourceColumn: Strategy
+		sortByColumn: 'Sort order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7c3de7b1-df44-5237-b4fa-151b0bff34a6
+		summarizeBy: none
+		sourceColumn: Sort order
+
+		annotation SummarizationSetBy = User
+
+	partition Strategies = m
+		mode: import
+		source =
+				let
+				    Source = ReadCsv("outputs\tables\strategies.csv", {
+				        {"strategy", type text},
+				        {"sort_order", Int64.Type}}),
+				    Renamed = Table.RenameColumns(Source, {
+				        {"strategy", "Strategy"},
+				        {"sort_order", "Sort order"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

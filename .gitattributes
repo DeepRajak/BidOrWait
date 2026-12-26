@@ -1,0 +1,13 @@
+# Store text with LF line endings, whatever the computer.
+* text=auto
+
+# Never convert these: LightGBM reads its model files by byte position, and the log is a record.
+models/** -text
+forward_log/** -text
+
+# Power BI Desktop writes CRLF on every platform.
+powerbi/** text=auto eol=crlf
+
+*.png binary
+*.pbix binary
+*.parquet binary

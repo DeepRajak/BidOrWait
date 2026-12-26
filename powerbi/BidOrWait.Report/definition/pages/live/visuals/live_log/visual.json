@@ -1,0 +1,266 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "live_log",
+  "position": {
+    "x": 20,
+    "y": 174,
+    "z": 5000,
+    "height": 512,
+    "width": 1240,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Delivery date"
+                }
+              },
+              "queryRef": "Forward log.Delivery date",
+              "nativeQueryRef": "Delivery date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Decided at (UTC)"
+                }
+              },
+              "queryRef": "Forward log.Decided at (UTC)",
+              "nativeQueryRef": "Decided at (UTC)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Forward log.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Expected"
+                }
+              },
+              "queryRef": "Forward log.Expected",
+              "nativeQueryRef": "Expected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Realised"
+                }
+              },
+              "queryRef": "Forward log.Realised",
+              "nativeQueryRef": "Realised"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Copy last week"
+                }
+              },
+              "queryRef": "Forward log.Copy last week",
+              "nativeQueryRef": "Copy last week"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "28-day average"
+                }
+              },
+              "queryRef": "Forward log.28-day average",
+              "nativeQueryRef": "28-day average"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Fixed clock rule"
+                }
+              },
+              "queryRef": "Forward log.Fixed clock rule",
+              "nativeQueryRef": "Fixed clock rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Perfect hindsight"
+                }
+              },
+              "queryRef": "Forward log.Perfect hindsight",
+              "nativeQueryRef": "Perfect hindsight"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Scored at (UTC)"
+                }
+              },
+              "queryRef": "Forward log.Scored at (UTC)",
+              "nativeQueryRef": "Scored at (UTC)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forward log"
+                    }
+                  },
+                  "Property": "Model version"
+                }
+              },
+              "queryRef": "Forward log.Model version",
+              "nativeQueryRef": "Model version"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Forward log"
+                  }
+                },
+                "Property": "Delivery date"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every logged decision (£ per day)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Result columns stay empty until the day''s prices are published'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table of live decisions and results'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

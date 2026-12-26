@@ -1,0 +1,68 @@
+/// Differences between strategies, with 95% ranges.
+table 'Forecast value'
+	lineageTag: 9e29de67-3188-50c9-9f12-7dac68260868
+
+	column Comparison
+		dataType: string
+		lineageTag: b2d0cf82-5a37-5a8c-8a1a-c37e007bcd35
+		summarizeBy: none
+		sourceColumn: Comparison
+
+		annotation SummarizationSetBy = User
+
+	column 'Difference (GBP per MW per year)'
+		dataType: double
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: b277a6f8-299c-5016-800e-5229d9d68d63
+		summarizeBy: none
+		sourceColumn: Difference (GBP per MW per year)
+
+		annotation SummarizationSetBy = User
+
+	column '95% range, low'
+		dataType: double
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: 5dd78a5f-ad41-52cd-8df4-fc1a17c98918
+		summarizeBy: none
+		sourceColumn: 95% range, low
+
+		annotation SummarizationSetBy = User
+
+	column '95% range, high'
+		dataType: double
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: d66675ea-d766-5698-b3bc-9f422f86bf43
+		summarizeBy: none
+		sourceColumn: 95% range, high
+
+		annotation SummarizationSetBy = User
+
+	column 'Reliable difference?'
+		dataType: string
+		lineageTag: 273aa5ea-4c4f-5032-b765-2299a4ceeebf
+		summarizeBy: none
+		sourceColumn: Reliable difference?
+
+		annotation SummarizationSetBy = User
+
+	partition 'Forecast value' = m
+		mode: import
+		source =
+				let
+				    Source = ReadCsv("outputs\tables\forecast_value.csv", {
+				        {"comparison", type text},
+				        {"gbp_per_mw_year", type number},
+				        {"low_95", type number},
+				        {"high_95", type number},
+				        {"reliable", type text}}),
+				    Renamed = Table.RenameColumns(Source, {
+				        {"comparison", "Comparison"},
+				        {"gbp_per_mw_year", "Difference (GBP per MW per year)"},
+				        {"low_95", "95% range, low"},
+				        {"high_95", "95% range, high"},
+				        {"reliable", "Reliable difference?"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

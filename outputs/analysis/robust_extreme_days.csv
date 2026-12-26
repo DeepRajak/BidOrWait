@@ -1,0 +1,4 @@
+kind,days,LightGBM £ per day,28-day average £ per day,perfect £ per day,share of ceiling,share of LightGBM profit
+Day with a spike,110.0000,145.1933,143.4304,189.4545,0.7664,0.2171
+Day with a negative price,138.0000,162.3517,150.0758,188.8185,0.8598,0.3046
+Neither,835.0000,43.8059,41.6446,65.9108,0.6646,0.4973

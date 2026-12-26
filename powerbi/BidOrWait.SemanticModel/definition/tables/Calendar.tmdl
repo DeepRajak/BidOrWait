@@ -1,0 +1,49 @@
+/// Every day covered by the backtest. Marked as the date table.
+table Calendar
+	lineageTag: 7e9883e4-f3eb-568c-845c-28f89f6b22d9
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 8dff81da-a69c-5fa1-8fea-86d94b15fe06
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 47e0519a-ad81-5e1d-9fe3-be18bd0d48d4
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 231863d8-b6ca-5837-9cc6-8dbf9c9e3fa0
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Days = List.Buffer(#"Daily results"[Date]),
+				    First = Date.StartOfMonth(List.Min(Days)),
+				    Last = Date.EndOfMonth(List.Max(Days)),
+				    Dates = List.Dates(First, Duration.Days(Last - First) + 1, #duration(1, 0, 0, 0)),
+				    AsTable = Table.FromList(Dates, Splitter.SplitByNothing(), type table [Date = date]),
+				    WithMonth = Table.AddColumn(AsTable, "Month", each Date.StartOfMonth([Date]), type date),
+				    WithYear = Table.AddColumn(WithMonth, "Year", each Date.Year([Date]), Int64.Type)
+				in
+				    WithYear
+
+	annotation PBI_ResultType = Table
+

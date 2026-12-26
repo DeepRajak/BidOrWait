@@ -1,0 +1,13 @@
+days_kept,rival,days,gain,low,high,reliable
+All test days,Copy last week,1079,8396.1,7305.2,9526.0,yes
+All test days,28-day average,1079,1241.9,340.0,2150.9,yes
+All test days,Linear model,1079,1369.3,725.3,2076.9,yes
+Without the 5% richest days,Copy last week,1026,7700.3,6690.3,8721.5,yes
+Without the 5% richest days,28-day average,1026,1294.0,531.9,2067.7,yes
+Without the 5% richest days,Linear model,1026,1082.6,587.8,1601.2,yes
+Without LightGBM's best 5%,Copy last week,1026,7464.4,6484.2,8437.6,yes
+Without LightGBM's best 5%,28-day average,1026,1087.6,229.5,1925.8,yes
+Without LightGBM's best 5%,Linear model,1026,971.3,427.1,1519.5,yes
+Without the 5% biggest wins and 5% biggest defeats,Copy last week,973,6908.6,6298.4,7558.8,yes
+Without the 5% biggest wins and 5% biggest defeats,28-day average,973,734.2,382.4,1078.7,yes
+Without the 5% biggest wins and 5% biggest defeats,Linear model,973,891.3,627.4,1160.0,yes

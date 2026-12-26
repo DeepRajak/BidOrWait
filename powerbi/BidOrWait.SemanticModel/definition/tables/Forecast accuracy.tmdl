@@ -1,0 +1,88 @@
+/// Monthly forecast error by model.
+table 'Forecast accuracy'
+	lineageTag: 6cd2a1a6-6325-5c3b-a772-90dd3575e3ad
+
+	/// Mean absolute error. Test months only (January 2024 onwards); each month counts equally.
+	measure 'Average error (GBP/MWh)' =
+			CALCULATE ( AVERAGE ( 'Forecast accuracy'[MAE] ), KEEPFILTERS ( 'Forecast accuracy'[Month] >= DATE ( 2024, 1, 1 ) ) )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 39ff71d8-b05e-53ac-86d6-02e93669e752
+
+	/// LightGBM mean absolute error. Test months only (January 2024 onwards); each month counts equally.
+	measure 'LightGBM average error' =
+			CALCULATE ( [Average error (GBP/MWh)], REMOVEFILTERS ( 'Strategies' ), 'Strategies'[Strategy] = "LightGBM" )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 2b397bc0-6b0e-5045-a75e-fdbf89c5e279
+
+	/// Mean absolute error of the 28-day average price. Test months only (January 2024 onwards); each month counts equally.
+	measure '28-day average error' =
+			CALCULATE ( [Average error (GBP/MWh)], REMOVEFILTERS ( 'Strategies' ), 'Strategies'[Strategy] = "28-day average" )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 52355ffa-8a8b-5a4f-9fb6-39b64d1368c3
+
+	/// Share of half hours whose price fell inside the LightGBM range. Test months only (January 2024 onwards); each month counts equally.
+	measure 'Prices inside the range' =
+			CALCULATE ( AVERAGE ( 'Forecast accuracy'[Inside range] ), KEEPFILTERS ( 'Forecast accuracy'[Month] >= DATE ( 2024, 1, 1 ) ) )
+		formatString: 0.0%
+		lineageTag: 82464d7f-a31e-565a-94ea-9fd0731f1859
+
+	/// The range is built to contain 80% of prices.
+	measure 'Target (80%)' = IF ( NOT ISBLANK ( [Prices inside the range] ), 0.8 )
+		formatString: 0%
+		lineageTag: 609c2bcb-51e7-5514-896b-902292590419
+
+	column Month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ad58e3cf-fb6b-5961-b127-47eab87c3011
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column MAE
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 876d657e-95d8-5d9a-843a-917a1d656274
+		summarizeBy: none
+		sourceColumn: MAE
+
+		annotation SummarizationSetBy = User
+
+	column 'Inside range'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0e07c4c7-26ba-5a1e-ad76-965d0f43b972
+		summarizeBy: none
+		sourceColumn: Inside range
+
+		annotation SummarizationSetBy = User
+
+	column Strategy
+		dataType: string
+		isHidden
+		lineageTag: ca9563d1-f2a3-5cce-a179-20451ae6ec7a
+		summarizeBy: none
+		sourceColumn: Strategy
+
+		annotation SummarizationSetBy = User
+
+	partition 'Forecast accuracy' = m
+		mode: import
+		source =
+				let
+				    Source = ReadCsv("outputs\tables\forecast_accuracy.csv", {
+				        {"month", type date},
+				        {"mae", type number},
+				        {"inside_range", type number},
+				        {"strategy", type text}}),
+				    Renamed = Table.RenameColumns(Source, {
+				        {"month", "Month"},
+				        {"mae", "MAE"},
+				        {"inside_range", "Inside range"},
+				        {"strategy", "Strategy"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

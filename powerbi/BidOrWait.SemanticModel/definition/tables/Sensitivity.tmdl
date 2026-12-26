@@ -1,0 +1,109 @@
+/// Yearly value under other battery assumptions, test period.
+table Sensitivity
+	lineageTag: e98f75e2-4886-520b-9128-706ebb3699e8
+
+	/// Cycle limit picked in the slicer, or 1 if none is picked.
+	measure 'Cycles per day shown' = CALCULATE ( SELECTEDVALUE ( 'Sensitivity'[Max cycles per day], 1 ), ALLSELECTED ( 'Sensitivity' ) )
+		formatString: 0
+		lineageTag: edb9ac7a-794b-52ca-b45b-8cda911f9543
+
+	/// LightGBM yearly value for one efficiency, wear cost and cycle limit.
+	measure 'LightGBM GBP per year' =
+			VAR Cycles = [Cycles per day shown]
+			RETURN
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Sensitivity'[GBP per year] ),
+			        REMOVEFILTERS ( 'Strategies' ),
+			        'Sensitivity'[Strategy] = "LightGBM",
+			        'Sensitivity'[Max cycles per day] = Cycles
+			    )
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: 1f304631-91a1-57c1-ac74-f89f3c51716c
+
+	/// Yearly value of planning on the 28-day average price, for the same settings.
+	measure '28-day average GBP per year' =
+			VAR Cycles = [Cycles per day shown]
+			RETURN
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Sensitivity'[GBP per year] ),
+			        REMOVEFILTERS ( 'Strategies' ),
+			        'Sensitivity'[Strategy] = "28-day average",
+			        'Sensitivity'[Max cycles per day] = Cycles
+			    )
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: 708be8c8-eaba-5cd8-ae5a-60e26cdffe80
+
+	/// How much more LightGBM earned with the same battery.
+	measure 'LightGBM lead over 28-day average' =
+			VAR Ours = [LightGBM GBP per year]
+			RETURN
+			    IF ( NOT ISBLANK ( Ours ), Ours - [28-day average GBP per year] )
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: e0e18b33-fca7-5a83-b124-45256ab0b8a0
+
+	column Efficiency
+		dataType: double
+		formatString: 0%
+		lineageTag: 65c58790-b539-5b64-b5bb-e75c96c66fd1
+		summarizeBy: none
+		sourceColumn: Efficiency
+
+		annotation SummarizationSetBy = User
+
+	column 'Wear cost (GBP/MWh)'
+		dataType: double
+		formatString: \£0
+		lineageTag: 27a9f0c8-43e1-5024-91ac-6ee21b24bc2f
+		summarizeBy: none
+		sourceColumn: Wear cost (GBP/MWh)
+
+		annotation SummarizationSetBy = User
+
+	column 'Max cycles per day'
+		dataType: double
+		formatString: 0
+		lineageTag: 784589ed-4b8e-5bac-b5ac-6b9060b406ea
+		summarizeBy: none
+		sourceColumn: Max cycles per day
+
+		annotation SummarizationSetBy = User
+
+	column Strategy
+		dataType: string
+		isHidden
+		lineageTag: debad98d-37f9-58ea-a153-a7aa90bbed43
+		summarizeBy: none
+		sourceColumn: Strategy
+
+		annotation SummarizationSetBy = User
+
+	column 'GBP per year'
+		dataType: double
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: c3c5acd7-b3de-5b5b-9f3c-2e7d479ef9b2
+		summarizeBy: none
+		sourceColumn: GBP per year
+
+		annotation SummarizationSetBy = User
+
+	partition Sensitivity = m
+		mode: import
+		source =
+				let
+				    Source = ReadCsv("outputs\tables\sensitivity.csv", {
+				        {"efficiency", type number},
+				        {"wear_gbp", type number},
+				        {"max_cycles", type number},
+				        {"strategy", type text},
+				        {"gbp_per_year", type number}}),
+				    Renamed = Table.RenameColumns(Source, {
+				        {"efficiency", "Efficiency"},
+				        {"wear_gbp", "Wear cost (GBP/MWh)"},
+				        {"max_cycles", "Max cycles per day"},
+				        {"strategy", "Strategy"},
+				        {"gbp_per_year", "GBP per year"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

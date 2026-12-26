@@ -1,0 +1,8 @@
+strategy,sort_order
+Fixed clock rule,1
+Copy last week,2
+28-day average,3
+Linear model,4
+LightGBM,5
+LightGBM cautious,6
+Perfect hindsight,7

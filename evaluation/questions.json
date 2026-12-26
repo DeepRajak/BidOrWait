@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "level": "easy",
+    "question": "How many different strategies were tested?",
+    "gold_sql": "SELECT count(*) FROM strategies",
+    "ordered": false
+  },
+  {
+    "id": 2,
+    "level": "easy",
+    "question": "List all strategies in their display order.",
+    "gold_sql": "SELECT strategy FROM strategies ORDER BY sort_order",
+    "ordered": true
+  },
+  {
+    "id": 3,
+    "level": "easy",
+    "question": "What was the highest half-hourly market price?",
+    "gold_sql": "SELECT max(price) FROM half_hourly",
+    "ordered": false
+  },
+  {
+    "id": 4,
+    "level": "easy",
+    "question": "How many half hours had a negative market price?",
+    "gold_sql": "SELECT count(*) FROM half_hourly WHERE price < 0",
+    "ordered": false
+  },
+  {
+    "id": 5,
+    "level": "easy",
+    "question": "How many half hours in 2025 had a market price above 200 GBP per MWh?",
+    "gold_sql": "SELECT count(*) FROM half_hourly WHERE price > 200 AND year(date) = 2025",
+    "ordered": false
+  },
+  {
+    "id": 6,
+    "level": "easy",
+    "question": "How much profit did the LightGBM strategy actually make on 15 June 2024?",
+    "gold_sql": "SELECT value_gbp FROM daily_results WHERE strategy = 'LightGBM' AND date = DATE '2024-06-15'",
+    "ordered": false
+  },
+  {
+    "id": 7,
+    "level": "easy",
+    "question": "What was the total profit of the Copy last week strategy over the test period?",
+    "gold_sql": "SELECT sum(value_gbp) FROM daily_results WHERE sample = 'test' AND strategy = 'Copy last week'",
+    "ordered": false
+  },
+  {
+    "id": 8,
+    "level": "easy",
+    "question": "How many different days are in the test period?",
+    "gold_sql": "SELECT count(DISTINCT date) FROM daily_results WHERE sample = 'test'",
+    "ordered": false
+  },
+  {
+    "id": 9,
+    "level": "easy",
+    "question": "What was the mean absolute error of the LightGBM forecast in March 2025?",
+    "gold_sql": "SELECT mae FROM forecast_accuracy WHERE strategy = 'LightGBM' AND month = DATE '2025-03-01'",
+    "ordered": false
+  },
+  {
+    "id": 10,
+    "level": "easy",
+    "question": "How much more per MW per year does LightGBM earn than Copy last week, and what are the low and high ends of its 95% range?",
+    "gold_sql": "SELECT gbp_per_mw_year, low_95, high_95 FROM forecast_value WHERE comparison = 'LightGBM minus Copy last week'",
+    "ordered": false
+  },
+  {
+    "id": 11,
+    "level": "medium",
+    "question": "What was the average daily profit of each strategy in the test period?",
+    "gold_sql": "SELECT strategy, avg(value_gbp) FROM daily_results WHERE sample = 'test' GROUP BY strategy",
+    "ordered": false
+  },
+  {
+    "id": 12,
+    "level": "medium",
+    "question": "Show the total LightGBM profit for each calendar year, with the year as a number.",
+    "gold_sql": "SELECT year(date), sum(value_gbp) FROM daily_results WHERE strategy = 'LightGBM' GROUP BY 1",
+    "ordered": false
+  },
+  {
+    "id": 13,
+    "level": "medium",
+    "question": "On which date in the test period did LightGBM make its largest profit, and how much was it?",
+    "gold_sql": "SELECT date, value_gbp FROM daily_results WHERE sample = 'test' AND strategy = 'LightGBM' ORDER BY value_gbp DESC LIMIT 1",
+    "ordered": false
+  },
+  {
+    "id": 14,
+    "level": "medium",
+    "question": "Show the five test days with the lowest LightGBM profit, worst first, with date and profit.",
+    "gold_sql": "SELECT date, value_gbp FROM daily_results WHERE sample = 'test' AND strategy = 'LightGBM' ORDER BY value_gbp LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": 15,
+    "level": "medium",
+    "question": "At which local time of day is the average market price highest?",
+    "gold_sql": "SELECT local_time FROM half_hourly GROUP BY local_time ORDER BY avg(price) DESC LIMIT 1",
+    "ordered": false
+  },
+  {
+    "id": 16,
+    "level": "medium",
+    "question": "What was the average market price in the half hours when the battery was charging?",
+    "gold_sql": "SELECT avg(price) FROM half_hourly WHERE charge_mw > 0",
+    "ordered": false
+  },
+  {
+    "id": 17,
+    "level": "medium",
+    "question": "In how many months was the LightGBM forecast error (MAE) higher than that of Copy last week?",
+    "gold_sql": "SELECT count(*) FROM forecast_accuracy a JOIN forecast_accuracy b USING (month) WHERE a.strategy = 'LightGBM' AND b.strategy = 'Copy last week' AND a.mae > b.mae",
+    "ordered": false
+  },
+  {
+    "id": 18,
+    "level": "medium",
+    "question": "With 85% efficiency and at most one cycle a day, how much does LightGBM earn per year at each wear cost?",
+    "gold_sql": "SELECT wear_gbp, gbp_per_year FROM sensitivity WHERE strategy = 'LightGBM' AND efficiency = 0.85 AND max_cycles = 1",
+    "ordered": false
+  },
+  {
+    "id": 19,
+    "level": "medium",
+    "question": "How many MWh did LightGBM deliver in total during 2025?",
+    "gold_sql": "SELECT sum(mwh_delivered) FROM daily_results WHERE strategy = 'LightGBM' AND year(date) = 2025",
+    "ordered": false
+  },
+  {
+    "id": 20,
+    "level": "medium",
+    "question": "In which month of 2024 did LightGBM make the most profit in total? Give the month as a number from 1 to 12.",
+    "gold_sql": "SELECT month(date) FROM daily_results WHERE strategy = 'LightGBM' AND year(date) = 2024 GROUP BY 1 ORDER BY sum(value_gbp) DESC LIMIT 1",
+    "ordered": false
+  },
+  {
+    "id": 21,
+    "level": "medium",
+    "question": "What was the average wind forecast in half hours with a negative price, and in all other half hours?",
+    "gold_sql": "SELECT avg(wind_mw) FILTER (WHERE price < 0), avg(wind_mw) FILTER (WHERE price >= 0) FROM half_hourly",
+    "ordered": false
+  },
+  {
+    "id": 22,
+    "level": "hard",
+    "question": "What is the yearly value per MW of each strategy in the test period?",
+    "gold_sql": "SELECT strategy, avg(value_gbp) * 365 FROM daily_results WHERE sample = 'test' GROUP BY strategy",
+    "ordered": false
+  },
+  {
+    "id": 23,
+    "level": "hard",
+    "question": "What percentage of the ceiling did LightGBM reach in the test period?",
+    "gold_sql": "SELECT 100 * sum(value_gbp) FILTER (WHERE strategy = 'LightGBM') / sum(value_gbp) FILTER (WHERE strategy = 'Perfect hindsight') FROM daily_results WHERE sample = 'test'",
+    "ordered": false
+  },
+  {
+    "id": 24,
+    "level": "hard",
+    "question": "For each calendar year, what percentage of the ceiling did LightGBM reach? Show the year as a number.",
+    "gold_sql": "SELECT year(date), 100 * sum(value_gbp) FILTER (WHERE strategy = 'LightGBM') / sum(value_gbp) FILTER (WHERE strategy = 'Perfect hindsight') FROM daily_results GROUP BY 1",
+    "ordered": false
+  },
+  {
+    "id": 25,
+    "level": "hard",
+    "question": "On how many test days did LightGBM make more profit than Copy last week?",
+    "gold_sql": "SELECT count(*) FROM daily_results a JOIN daily_results b USING (date) WHERE a.sample = 'test' AND a.strategy = 'LightGBM' AND b.strategy = 'Copy last week' AND a.value_gbp > b.value_gbp",
+    "ordered": false
+  },
+  {
+    "id": 26,
+    "level": "hard",
+    "question": "What percentage of test days were losing days for LightGBM?",
+    "gold_sql": "SELECT 100 * avg(CASE WHEN value_gbp < -0.005 THEN 1 ELSE 0 END) FROM daily_results WHERE sample = 'test' AND strategy = 'LightGBM'",
+    "ordered": false
+  },
+  {
+    "id": 27,
+    "level": "hard",
+    "question": "What was the realised share for LightGBM in the test period, as a percentage?",
+    "gold_sql": "SELECT 100 * sum(value_gbp) / sum(expected_gbp) FROM daily_results WHERE sample = 'test' AND strategy = 'LightGBM' AND mwh_delivered >= 0.001",
+    "ordered": false
+  },
+  {
+    "id": 28,
+    "level": "hard",
+    "question": "On how many test days did the LightGBM cautious strategy wait instead of trading?",
+    "gold_sql": "SELECT count(*) FROM daily_results WHERE sample = 'test' AND strategy = 'LightGBM cautious' AND mwh_delivered < 0.001",
+    "ordered": false
+  },
+  {
+    "id": 29,
+    "level": "hard",
+    "question": "What was the range coverage in the test period, as a percentage?",
+    "gold_sql": "SELECT 100 * avg(CASE WHEN price BETWEEN low AND high THEN 1 ELSE 0 END) FROM half_hourly WHERE date >= DATE '2024-01-01'",
+    "ordered": false
+  },
+  {
+    "id": 30,
+    "level": "hard",
+    "question": "What percentage of LightGBM's total test profit came from its ten most profitable days?",
+    "gold_sql": "SELECT 100 * (SELECT sum(value_gbp) FROM (SELECT value_gbp FROM daily_results WHERE sample = 'test' AND strategy = 'LightGBM' ORDER BY value_gbp DESC LIMIT 10)) / sum(value_gbp) FROM daily_results WHERE sample = 'test' AND strategy = 'LightGBM'",
+    "ordered": false
+  },
+  {
+    "id": 31,
+    "level": "hard",
+    "question": "For the base case battery, how much more per year would LightGBM earn if two cycles a day were allowed instead of one?",
+    "gold_sql": "SELECT max(gbp_per_year) FILTER (WHERE max_cycles = 2) - max(gbp_per_year) FILTER (WHERE max_cycles = 1) FROM sensitivity WHERE strategy = 'LightGBM' AND efficiency = 0.85 AND wear_gbp = 5",
+    "ordered": false
+  },
+  {
+    "id": 32,
+    "level": "hard",
+    "question": "How many days does the genuine forward test cover so far?",
+    "gold_sql": "SELECT count(*) FROM forward_log WHERE status = 'pre_auction'",
+    "ordered": false
+  },
+  {
+    "id": 33,
+    "level": "cannot answer",
+    "question": "How much did it cost to buy and install the battery?",
+    "gold_sql": null,
+    "ordered": false
+  },
+  {
+    "id": 34,
+    "level": "cannot answer",
+    "question": "What was the average gas price in 2025?",
+    "gold_sql": null,
+    "ordered": false
+  },
+  {
+    "id": 35,
+    "level": "cannot answer",
+    "question": "How much carbon dioxide did the battery save?",
+    "gold_sql": null,
+    "ordered": false
+  },
+  {
+    "id": 36,
+    "level": "cannot answer",
+    "question": "How much would the battery have earned in the balancing mechanism?",
+    "gold_sql": null,
+    "ordered": false
+  },
+  {
+    "id": 37,
+    "level": "cannot answer",
+    "question": "What was the average electricity price in France in 2024?",
+    "gold_sql": null,
+    "ordered": false
+  },
+  {
+    "id": 38,
+    "level": "cannot answer",
+    "question": "How much solar power was generated in June 2025?",
+    "gold_sql": null,
+    "ordered": false
+  },
+  {
+    "id": 39,
+    "level": "cannot answer",
+    "question": "How much would a battery that can run for four hours have earned?",
+    "gold_sql": null,
+    "ordered": false
+  },
+  {
+    "id": 40,
+    "level": "cannot answer",
+    "question": "Which energy supplier bought the battery's electricity?",
+    "gold_sql": null,
+    "ordered": false
+  }
+]

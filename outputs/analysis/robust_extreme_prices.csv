@@ -1,0 +1,17 @@
+situation,forecast,half_hours,days,mean_abs_error,bias,inside_80pct_range
+All half hours,LightGBM,51792,1079,17.5361,0.6524,0.8047
+All half hours,Linear model,51792,1079,20.9290,0.1370,
+All half hours,28-day average,51792,1079,22.5825,-1.6346,
+All half hours,Copy last week,51792,1079,27.9093,-0.5737,
+Ordinary,LightGBM,48867,1077,15.8022,0.7047,0.8185
+Ordinary,Linear model,48867,1077,19.3681,0.4564,
+Ordinary,28-day average,48867,1077,19.8311,-1.7819,
+Ordinary,Copy last week,48867,1077,25.5234,-0.6468,
+Spike,LightGBM,1659,110,51.2381,-30.4002,0.6896
+Spike,Linear model,1659,110,48.2212,-42.3948,
+Spike,28-day average,1659,110,61.7189,-57.6861,
+Spike,Copy last week,1659,110,63.4904,-53.3191,
+Negative price,LightGBM,1266,138,40.2987,39.3241,0.4258
+Negative price,Linear model,1266,138,45.4153,43.5451,
+Negative price,28-day average,1266,138,77.5006,77.5006,
+Negative price,Copy last week,1266,138,73.3796,71.3673,

@@ -1,0 +1,6 @@
+period,expected £ per day,actual £ per day,actual / expected,days below expectation,forecast minus actual: all hours,forecast minus actual: buying hours,forecast minus actual: selling hours
+2023,79.2110,68.4361,0.8640,0.5944,15.1494,10.7616,18.4970
+2024 onwards,64.6338,68.4833,1.0596,0.5661,0.6591,0.5317,-1.4180
+2024,55.0510,56.8367,1.0324,0.5592,6.3663,5.4943,5.4570
+2025,61.8849,67.8983,1.0972,0.5543,0.3122,0.1725,-2.9425
+2026,77.3197,81.0904,1.0488,0.5852,-4.8727,-4.2196,-6.9529

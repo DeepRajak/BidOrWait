@@ -1,0 +1,2 @@
+delivery_date,generated_at_utc,status,model_version,expected_gbp,realised_gbp,last_week_gbp,avg28_gbp,fixed_rule_gbp,perfect_gbp,scored_at_utc
+2026-12-25,2026-12-24T09:15:43Z,pre_auction,2026-12-23-relative-c7e4e535,183.80,121.62,53.60,,59.79,147.74,2026-12-26T16:35:26Z

@@ -1,0 +1,262 @@
+/// The LightGBM strategy, half hour by half hour.
+table 'Half hours'
+	lineageTag: 5f60f876-8d0c-599e-b0b5-8446d9df0588
+
+	/// The day picked in the slicer, or the latest day if none is picked.
+	measure 'Day shown' = CALCULATE ( MAX ( 'Half hours'[Date] ), ALLSELECTED ( 'Half hours' ) )
+		formatString: dd mmm yyyy
+		lineageTag: 095e1dc8-92ec-50a4-a7f6-105de0a3478f
+
+	/// Market index price, GBP per MWh.
+	measure 'Actual price' =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE ( AVERAGE ( 'Half hours'[Price] ), 'Half hours'[Date] = ShownDay )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 3c5e7729-f11f-5e1e-ab4f-680652313c1f
+
+	/// LightGBM forecast made the day before, GBP per MWh.
+	measure Forecast =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE ( AVERAGE ( 'Half hours'[LightGBM forecast] ), 'Half hours'[Date] = ShownDay )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 069be9b4-0013-5b84-a4c0-37560d0fd34a
+
+	/// Lower end of the forecast's 80% range.
+	measure 'Range low' =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE ( AVERAGE ( 'Half hours'[Low estimate] ), 'Half hours'[Date] = ShownDay )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 8093f9a4-f536-55f7-8e3e-6bf0f7631972
+
+	/// Upper end of the forecast's 80% range.
+	measure 'Range high' =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE ( AVERAGE ( 'Half hours'[High estimate] ), 'Half hours'[Date] = ShownDay )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 53f184ed-53f3-5443-91bb-54401954d544
+
+	/// Charging power in MW, shown below zero.
+	measure 'Charging (buy)' =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE ( - AVERAGE ( 'Half hours'[Charge (MW)] ), 'Half hours'[Date] = ShownDay )
+		formatString: 0.00
+		lineageTag: bd8c8601-e5bf-577a-a2dd-f7be7c93554c
+
+	/// Discharging power in MW.
+	measure 'Discharging (sell)' =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE ( AVERAGE ( 'Half hours'[Discharge (MW)] ), 'Half hours'[Date] = ShownDay )
+		formatString: 0.00
+		lineageTag: 24ee697f-80ac-59aa-9414-43251600408b
+
+	/// What the LightGBM schedule earned on the day shown.
+	measure 'Day value' =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'Daily results'[Value] ),
+			        REMOVEFILTERS ( 'Daily results' ),
+			        'Daily results'[Date] = ShownDay,
+			        'Daily results'[Strategy] = "LightGBM"
+			    )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: b6e497b8-b9bf-5c72-98f4-fbb26f222edf
+
+	/// What the schedule expected to earn when it was decided.
+	measure 'Day expected value' =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'Daily results'[Expected value] ),
+			        REMOVEFILTERS ( 'Daily results' ),
+			        'Daily results'[Date] = ShownDay,
+			        'Daily results'[Strategy] = "LightGBM"
+			    )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 04c1ae0a-3bd9-5d3b-b78f-a3793b479563
+
+	/// What perfect hindsight would have earned on the day shown.
+	measure 'Day ceiling' =
+			VAR ShownDay = [Day shown]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'Daily results'[Value] ),
+			        REMOVEFILTERS ( 'Daily results' ),
+			        'Daily results'[Date] = ShownDay,
+			        'Daily results'[Strategy] = "Perfect hindsight"
+			    )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: fc0f263c-3b45-526c-a473-3f00e8f9598e
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c4f34704-7ed5-5dd4-ae62-2e84669a6e77
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: a3ce6bde-4e4f-50e3-ab66-4b103921cd4b
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = User
+
+	column 'Local time'
+		dataType: string
+		lineageTag: 63556287-75e3-58af-9979-f262f65a1dfc
+		summarizeBy: none
+		sourceColumn: Local time
+
+		annotation SummarizationSetBy = User
+
+	column Price
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 15bae6fa-bd7d-5f16-a4c1-5be95f64a0b7
+		summarizeBy: none
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = User
+
+	column 'LightGBM forecast'
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: eee321c1-d4fd-5f7d-8d48-d010a10c0fac
+		summarizeBy: none
+		sourceColumn: LightGBM forecast
+
+		annotation SummarizationSetBy = User
+
+	column 'Low estimate'
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 492c020c-436e-5065-b644-52680633c941
+		summarizeBy: none
+		sourceColumn: Low estimate
+
+		annotation SummarizationSetBy = User
+
+	column 'High estimate'
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 879fbc86-ef9d-5670-894d-93d689e14d9f
+		summarizeBy: none
+		sourceColumn: High estimate
+
+		annotation SummarizationSetBy = User
+
+	column 'Demand forecast (MW)'
+		dataType: double
+		formatString: #,0
+		lineageTag: 577f706c-0ebc-587b-88db-33ef35014d9c
+		summarizeBy: none
+		sourceColumn: Demand forecast (MW)
+
+		annotation SummarizationSetBy = User
+
+	column 'Wind forecast (MW)'
+		dataType: double
+		formatString: #,0
+		lineageTag: 5361d888-743d-5086-9fec-93ceb03dc83d
+		summarizeBy: none
+		sourceColumn: Wind forecast (MW)
+
+		annotation SummarizationSetBy = User
+
+	column 'Charge (MW)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: d06a8e50-171f-564d-899b-f75a6fda7540
+		summarizeBy: none
+		sourceColumn: Charge (MW)
+
+		annotation SummarizationSetBy = User
+
+	column 'Discharge (MW)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 78d5ff2b-c574-52e9-8562-305949b6d1e0
+		summarizeBy: none
+		sourceColumn: Discharge (MW)
+
+		annotation SummarizationSetBy = User
+
+	column 'Stored (MWh)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: b8fce4a6-ccf4-5e2e-8e25-08f09cde8b80
+		summarizeBy: none
+		sourceColumn: Stored (MWh)
+
+		annotation SummarizationSetBy = User
+
+	column 'UK time'
+		dataType: string
+		lineageTag: 8c1886d7-f37b-5571-a1df-5f142c43704b
+		summarizeBy: none
+		sourceColumn: UK time
+		sortByColumn: 'UK time order'
+
+		annotation SummarizationSetBy = User
+
+	column 'UK time order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3ee9927-c493-5aaf-8e36-53cbb6545af2
+		summarizeBy: none
+		sourceColumn: UK time order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Half hours' = m
+		mode: import
+		source =
+				let
+				    Source = ReadCsv("outputs\tables\half_hourly.csv", {
+				        {"date", type date},
+				        {"period", Int64.Type},
+				        {"local_time", type text},
+				        {"price", type number},
+				        {"f_lightgbm", type number},
+				        {"low", type number},
+				        {"high", type number},
+				        {"demand_mw", type number},
+				        {"wind_mw", type number},
+				        {"charge_mw", type number},
+				        {"discharge_mw", type number},
+				        {"stored_mwh", type number}}),
+				    Renamed = Table.RenameColumns(Source, {
+				        {"date", "Date"},
+				        {"period", "Period"},
+				        {"local_time", "Local time"},
+				        {"price", "Price"},
+				        {"f_lightgbm", "LightGBM forecast"},
+				        {"low", "Low estimate"},
+				        {"high", "High estimate"},
+				        {"demand_mw", "Demand forecast (MW)"},
+				        {"wind_mw", "Wind forecast (MW)"},
+				        {"charge_mw", "Charge (MW)"},
+				        {"discharge_mw", "Discharge (MW)"},
+				        {"stored_mwh", "Stored (MWh)"}}),
+				    Repeated = (row) => Text.StartsWith(row[Local time], "01:") and row[Period] >= 5,
+				    WithTime = Table.AddColumn(Renamed, "UK time", each if Repeated(_) then [Local time] & " again" else [Local time], type text),
+				    WithOrder = Table.AddColumn(WithTime, "UK time order", each
+				        Number.FromText(Text.Start([Local time], 2), "en-US") * 60 + Number.FromText(Text.End([Local time], 2), "en-US")
+				        + (if not Repeated(_) then 0 else if [Local time] = "01:00" then 40 else 20), Int64.Type)
+				in
+				    WithOrder
+
+	annotation PBI_ResultType = Table
+

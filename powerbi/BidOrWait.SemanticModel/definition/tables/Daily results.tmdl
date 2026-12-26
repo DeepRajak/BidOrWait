@@ -1,0 +1,166 @@
+/// One row per day and strategy: what the schedule earned at the prices that happened.
+table 'Daily results'
+	lineageTag: 5c3714db-9292-582c-93d1-5a276a6a6a4e
+
+	/// Money earned after losses and wear. Uses the test sample (2024 onwards) unless a Sample is chosen.
+	measure 'Value (GBP)' =
+			IF (
+			    ISFILTERED ( 'Daily results'[Sample] ),
+			    SUM ( 'Daily results'[Value] ),
+			    CALCULATE ( SUM ( 'Daily results'[Value] ), 'Daily results'[Sample] = "test" )
+			)
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: 1f9e0313-4101-5319-a034-c034d28f29e6
+
+	/// Rows scored: one per day and strategy. Uses the test sample (2024 onwards) unless a Sample is chosen.
+	measure Strategy-days =
+			IF (
+			    ISFILTERED ( 'Daily results'[Sample] ),
+			    COUNTROWS ( 'Daily results' ),
+			    CALCULATE ( COUNTROWS ( 'Daily results' ), 'Daily results'[Sample] = "test" )
+			)
+		formatString: #,0
+		lineageTag: eeb1b35b-bef1-51db-885d-89c853c8fc75
+
+	/// Days on which every strategy was scored. Uses the test sample (2024 onwards) unless a Sample is chosen.
+	measure 'Days scored' =
+			IF (
+			    ISFILTERED ( 'Daily results'[Sample] ),
+			    DISTINCTCOUNT ( 'Daily results'[Date] ),
+			    CALCULATE ( DISTINCTCOUNT ( 'Daily results'[Date] ), 'Daily results'[Sample] = "test" )
+			)
+		formatString: #,0
+		lineageTag: 9a40287d-cdcf-53e9-b956-677afb37a1fd
+
+	/// Average value per day times 365, for a 1 MW battery. Uses the test sample (2024 onwards) unless a Sample is chosen.
+	measure 'GBP per MW per year' = DIVIDE ( [Value (GBP)], [Strategy-days] ) * 365
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: e552ed24-8e53-5556-abe5-767febcca53a
+
+	/// Value divided by what perfect hindsight would have earned on the same days.
+	measure 'Share of ceiling' =
+			DIVIDE (
+			    [Value (GBP)],
+			    CALCULATE ( [Value (GBP)], REMOVEFILTERS ( 'Strategies' ), 'Strategies'[Strategy] = "Perfect hindsight" )
+			)
+		formatString: 0.0%
+		lineageTag: 516aa3be-43bc-5522-a812-bd80cc14bd64
+
+	/// Yearly value of the LightGBM strategy.
+	measure 'LightGBM GBP per MW per year' =
+			CALCULATE ( [GBP per MW per year], REMOVEFILTERS ( 'Strategies' ), 'Strategies'[Strategy] = "LightGBM" )
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: 4c16004a-c5ce-5e9e-bd17-14e46a57015a
+
+	/// LightGBM value as a share of perfect hindsight.
+	measure 'LightGBM share of ceiling' =
+			CALCULATE ( [Share of ceiling], REMOVEFILTERS ( 'Strategies' ), 'Strategies'[Strategy] = "LightGBM" )
+		formatString: 0.0%
+		lineageTag: 49457a4d-f543-5853-a271-8b2028904f85
+
+	/// Extra yearly value of LightGBM over planning on the 28-day average price.
+	measure 'LightGBM gain over 28-day average' =
+			[LightGBM GBP per MW per year]
+			    - CALCULATE ( [GBP per MW per year], REMOVEFILTERS ( 'Strategies' ), 'Strategies'[Strategy] = "28-day average" )
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: 2b6bca4b-38d5-5b61-9cc2-bd3bea8b9c5e
+
+	/// Money earned since the start of the sample, up to the end of the period shown.
+	measure 'Cumulative value (GBP)' =
+			VAR LastDay = MAX ( 'Calendar'[Date] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Value (GBP)] ),
+			        CALCULATE ( [Value (GBP)], FILTER ( ALL ( 'Calendar' ), 'Calendar'[Date] <= LastDay ) )
+			    )
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: 00295845-4da2-59d9-83e5-f61a779e6b22
+
+	/// Share of days with a loss of more than half a penny. Uses the test sample (2024 onwards) unless a Sample is chosen.
+	measure 'Days that lost money' =
+			DIVIDE ( CALCULATE ( [Strategy-days], 'Daily results'[Value] < -0.005 ), [Strategy-days] )
+		formatString: 0.0%
+		lineageTag: ceb050fd-2f0e-5363-a627-f3559b37225b
+
+	/// Same figure for 2023, the year used to choose settings. Not a fair test.
+	measure 'GBP per MW per year (2023 development)' =
+			CALCULATE ( [GBP per MW per year], 'Daily results'[Sample] = "development" )
+		formatString: \£#,0;-\£#,0;\£0
+		lineageTag: 125d8473-93e4-5f41-ae81-c7e810735de5
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6e3d60f3-a23b-5561-ae10-0a96ab6c81e9
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Strategy
+		dataType: string
+		isHidden
+		lineageTag: f0aa42b4-c921-5b11-aefd-6cf8f7f85596
+		summarizeBy: none
+		sourceColumn: Strategy
+
+		annotation SummarizationSetBy = User
+
+	column Value
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 3ec22675-ee1d-5bc7-bda3-eeedfc6d1784
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+	column 'Expected value'
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: ba4b6f84-3eff-5fe9-b7a2-8450c1cc8854
+		summarizeBy: none
+		sourceColumn: Expected value
+
+		annotation SummarizationSetBy = User
+
+	column 'MWh delivered'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2622a5c9-462f-54b9-8eeb-2b432e56cbe4
+		summarizeBy: none
+		sourceColumn: MWh delivered
+
+		annotation SummarizationSetBy = User
+
+	column Sample
+		dataType: string
+		lineageTag: 499a6b62-a533-5ef9-a79b-3e29e0912b1f
+		summarizeBy: none
+		sourceColumn: Sample
+
+		annotation SummarizationSetBy = User
+
+	partition 'Daily results' = m
+		mode: import
+		source =
+				let
+				    Source = ReadCsv("outputs\tables\daily_results.csv", {
+				        {"date", type date},
+				        {"strategy", type text},
+				        {"value_gbp", type number},
+				        {"expected_gbp", type number},
+				        {"mwh_delivered", type number},
+				        {"sample", type text}}),
+				    Renamed = Table.RenameColumns(Source, {
+				        {"date", "Date"},
+				        {"strategy", "Strategy"},
+				        {"value_gbp", "Value"},
+				        {"expected_gbp", "Expected value"},
+				        {"mwh_delivered", "MWh delivered"},
+				        {"sample", "Sample"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

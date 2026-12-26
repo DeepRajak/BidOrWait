@@ -1,0 +1,43 @@
+# Every morning: decide tomorrow's battery schedule, score earlier days, commit forward_log/.
+name: Daily forward test
+
+on:
+  schedule:
+    # The decision is taken at 09:15 UK time; the auction closes at 09:50. Cron runs in UTC and
+    # often starts late, so begin early and let the script wait for 09:15.
+    - cron: "37 7 * * *"   # 08:37 in summer; in winter it is too early and only scores
+    - cron: "37 8 * * *"   # 08:37 in winter; in summer a second chance at 09:37
+    - cron: "33 9 * * *"   # 09:33 in winter, a second chance; later runs are flagged after_auction
+  workflow_dispatch:
+
+permissions:
+  contents: write          # to commit the log
+
+concurrency:
+  group: forward-test
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # the newest commit, also when this run had to queue
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/daily_forward_test.py --wait-minutes 60
+      - name: Save the log
+        if: always()       # keep new scores even if today's decision failed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forward_log
+          git diff --cached --quiet && exit 0
+          git commit -m "Forward test: log $(date -u +%F)"
+          git pull --rebase
+          git push

@@ -1,0 +1,9 @@
+method,rule,goal,gbp_per_year,loss_days,idle_days,worst_5pct_avg,worst_day,setting,gain,tail_gain,gain_low95,gain_high95,gain_low95_adj,gain_high95_adj,tail_low95,tail_high95,tail_low95_adj,tail_high95_adj
+Trade every day,follow the optimiser,-,24880.5664,0.1307,0.0046,-25.3053,-53.3831,,,,,,,,,,,
+Bad-case check,wait if the bad case is under -£163.8,safety,24601.5139,0.1307,0.0111,-25.3053,-53.3831,-163.7559,-279.0525,0.0000,-668.3043,110.1993,-764.3266,206.2216,-0.0000,0.0000,-0.0000,0.0000
+Bad-case check,trade every day,money,24880.5664,0.1307,0.0046,-25.3053,-53.3831,,0.0000,,,,,,,,,
+Cautious blend,plan 10% of the way to the cautious prices,safety,24894.7705,0.1214,0.0185,-23.2516,-53.3831,0.1000,14.2041,2.0537,-89.4612,117.8694,-115.0338,143.4420,0.7935,3.3139,0.4048,3.7026
+Cautious blend,trade every day,money,24880.5664,0.1307,0.0046,-25.3053,-53.3831,,0.0000,,,,,,,,,
+Expected-profit threshold,wait if expected profit is under £20.3,safety,24021.7430,0.0918,0.1538,-20.4794,-52.5994,20.2690,-858.8234,4.8260,-1117.3302,-600.3166,-1181.0998,-536.5470,2.1641,7.4878,1.3430,8.3089
+Expected-profit threshold,trade every day,money,24880.5664,0.1307,0.0046,-25.3053,-53.3831,,0.0000,,,,,,,,,
+Loss-chance model,trade every day,money + safety,24880.5664,0.1307,0.0046,-25.3053,-53.3831,,0.0000,,,,,,,,,

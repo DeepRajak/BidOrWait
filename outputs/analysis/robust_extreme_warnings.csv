@@ -1,0 +1,9 @@
+event,forecast,happened,forecast_said_so,caught,right_when_said
+Negative price,LightGBM,1266,385,0.1169,0.3844
+Negative price,Linear model,1266,461,0.1359,0.3731
+Negative price,28-day average,1266,0,0.0000,
+Negative price,Copy last week,1266,1341,0.0979,0.0925
+Spike,LightGBM,1659,1471,0.5859,0.6608
+Spike,Linear model,1659,1251,0.5069,0.6723
+Spike,28-day average,1659,1137,0.3882,0.5664
+Spike,Copy last week,1659,1651,0.4864,0.4888

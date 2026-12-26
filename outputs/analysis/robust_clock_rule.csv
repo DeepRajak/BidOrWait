@@ -1,0 +1,16 @@
+period,days,comparison,gain,low,high,reliable
+2023 (development),355,Relearned clock rule minus Fixed clock rule,1067.4,431.6,1692.1,yes
+2023 (development),355,LightGBM minus Fixed clock rule,5772.0,3849.7,7839.3,yes
+2023 (development),355,LightGBM minus Relearned clock rule,4704.6,2983.9,6495.8,yes
+"Test, all",1079,Relearned clock rule minus Fixed clock rule,2393.2,-137.6,5032.0,no
+"Test, all",1079,LightGBM minus Fixed clock rule,11216.1,8972.7,13580.2,yes
+"Test, all",1079,LightGBM minus Relearned clock rule,8822.9,7158.7,10693.1,yes
+2024,365,Relearned clock rule minus Fixed clock rule,635.0,-88.5,1332.3,no
+2024,365,LightGBM minus Fixed clock rule,5206.9,3466.7,7163.9,yes
+2024,365,LightGBM minus Relearned clock rule,4572.0,3106.3,6167.2,yes
+2025,361,Relearned clock rule minus Fixed clock rule,235.0,-816.5,1136.9,no
+2025,361,LightGBM minus Fixed clock rule,10476.2,7257.7,13943.8,yes
+2025,361,LightGBM minus Relearned clock rule,10241.2,7219.6,13362.8,yes
+2026,353,Relearned clock rule minus Fixed clock rule,6418.3,-1283.1,14334.8,no
+2026,353,LightGBM minus Fixed clock rule,18186.1,12863.9,23724.8,yes
+2026,353,LightGBM minus Relearned clock rule,11767.8,7938.0,15715.6,yes

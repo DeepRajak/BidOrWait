@@ -1,0 +1,27 @@
+# Local environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Downloaded and derived data: rebuilt by notebooks 1 and 2
+data/
+
+# Temporary files
+*.tmp
+
+# Private notes (interview preparation, planning). Never published.
+private/
+
+# Editor and tool folders
+.vscode/
+.idea/
+.claude/
+*.log
+Thumbs.db
+.DS_Store
+
+# Keys and local settings (none are needed by this project)
+.env
+.env.*

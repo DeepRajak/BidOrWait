@@ -1,0 +1,20 @@
+relationship 97c5160b-8a31-590d-828a-f72b76a54f8d
+	fromColumn: 'Daily results'.Strategy
+	toColumn: Strategies.Strategy
+
+relationship ec196c35-0d84-5957-bf9f-ae365a27cfa9
+	fromColumn: 'Daily results'.Date
+	toColumn: Calendar.Date
+
+relationship 5109c454-da7a-51f7-8c5a-0ed2de8a422c
+	fromColumn: 'Forecast accuracy'.Strategy
+	toColumn: Strategies.Strategy
+
+relationship aff2743e-b337-5878-b4ab-5ec82ae57731
+	fromColumn: 'Forecast accuracy'.Month
+	toColumn: Calendar.Date
+
+relationship 92cae1b5-6c90-52e2-b415-a90d5f08dbf1
+	fromColumn: Sensitivity.Strategy
+	toColumn: Strategies.Strategy
+

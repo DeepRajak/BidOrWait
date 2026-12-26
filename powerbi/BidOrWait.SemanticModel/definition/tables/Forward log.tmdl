@@ -1,0 +1,157 @@
+/// Decisions written down before the auction and scored later. Missed days are never filled in.
+table 'Forward log'
+	lineageTag: ba46a93e-5ed5-5de5-af59-c944897de68e
+
+	/// Logged decisions made in time to count.
+	measure 'Decisions before the auction' = CALCULATE ( COUNTROWS ( 'Forward log' ), 'Forward log'[Status] = "pre_auction" ) + 0
+		formatString: #,0
+		lineageTag: b1275040-817c-5533-8581-8f92a95526e6
+
+	/// In-time decisions whose real prices are now known.
+	measure 'Live days scored' = CALCULATE ( COUNTROWS ( 'Forward log' ), 'Forward log'[Status] = "pre_auction", NOT ISBLANK ( 'Forward log'[Realised] ) ) + 0
+		formatString: #,0
+		lineageTag: 96213fea-04af-51b4-9785-d7839194365d
+
+	/// Money earned on scored in-time days. Blank until the first day is scored.
+	measure 'Live value (GBP)' = CALCULATE ( SUM ( 'Forward log'[Realised] ), 'Forward log'[Status] = "pre_auction", NOT ISBLANK ( 'Forward log'[Realised] ) )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 6e6baf49-79a7-5313-b672-0f5c64400735
+
+	/// Extra money over planning on the 28-day average price, on the same days.
+	measure 'Live gain over 28-day average' = CALCULATE ( SUM ( 'Forward log'[Realised] ) - SUM ( 'Forward log'[28-day average] ), 'Forward log'[Status] = "pre_auction", NOT ISBLANK ( 'Forward log'[Realised] ), NOT ISBLANK ( 'Forward log'[28-day average] ) )
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 29f7be23-eb2a-5f5f-b017-16015d3666c4
+
+	column 'Delivery date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1077ab55-8502-5da5-abb9-443195802782
+		summarizeBy: none
+		sourceColumn: Delivery date
+
+		annotation SummarizationSetBy = User
+
+	column 'Decided at (UTC)'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: de711ea3-de86-5400-b412-c67cc3676912
+		summarizeBy: none
+		sourceColumn: Decided at (UTC)
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 17e89d6b-d129-55d9-8990-c8ff5f9b9357
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column 'Model version'
+		dataType: string
+		lineageTag: b363d14a-7369-5485-9a63-85317168854a
+		summarizeBy: none
+		sourceColumn: Model version
+
+		annotation SummarizationSetBy = User
+
+	column Expected
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: e48f8372-ebae-50c9-bcc1-da745e6f9d11
+		summarizeBy: none
+		sourceColumn: Expected
+
+		annotation SummarizationSetBy = User
+
+	column Realised
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 5d9b349c-0c50-5ef4-9ef3-149739b8aaf1
+		summarizeBy: none
+		sourceColumn: Realised
+
+		annotation SummarizationSetBy = User
+
+	column 'Copy last week'
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: d9e31737-bd38-5c5f-8527-107015702303
+		summarizeBy: none
+		sourceColumn: Copy last week
+
+		annotation SummarizationSetBy = User
+
+	column '28-day average'
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 3c1d9a52-6f4e-4b8a-9d27-51a0e7c4b613
+		summarizeBy: none
+		sourceColumn: 28-day average
+
+		annotation SummarizationSetBy = User
+
+	column 'Fixed clock rule'
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 7f3e1b07-4bfe-5bfd-8c24-25f658224f4a
+		summarizeBy: none
+		sourceColumn: Fixed clock rule
+
+		annotation SummarizationSetBy = User
+
+	column 'Perfect hindsight'
+		dataType: double
+		formatString: \£#,0.00;-\£#,0.00;\£0.00
+		lineageTag: 6efc8af7-4bdf-5631-bbe9-6e8ad7187749
+		summarizeBy: none
+		sourceColumn: Perfect hindsight
+
+		annotation SummarizationSetBy = User
+
+	column 'Scored at (UTC)'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: f5a9e6d8-60a2-534e-a647-6cbad74417d5
+		summarizeBy: none
+		sourceColumn: Scored at (UTC)
+
+		annotation SummarizationSetBy = User
+
+	partition 'Forward log' = m
+		mode: import
+		source =
+				let
+				    Source = ReadCsv("forward_log\forward_log.csv", {
+				        {"delivery_date", type date},
+				        {"generated_at_utc", type datetimezone},
+				        {"status", type text},
+				        {"model_version", type text},
+				        {"expected_gbp", type number},
+				        {"realised_gbp", type number},
+				        {"last_week_gbp", type number},
+				        {"avg28_gbp", type number},
+				        {"fixed_rule_gbp", type number},
+				        {"perfect_gbp", type number},
+				        {"scored_at_utc", type datetimezone}}),
+				    Renamed = Table.RenameColumns(Source, {
+				        {"delivery_date", "Delivery date"},
+				        {"generated_at_utc", "Decided at (UTC)"},
+				        {"status", "Status"},
+				        {"model_version", "Model version"},
+				        {"expected_gbp", "Expected"},
+				        {"realised_gbp", "Realised"},
+				        {"last_week_gbp", "Copy last week"},
+				        {"avg28_gbp", "28-day average"},
+				        {"fixed_rule_gbp", "Fixed clock rule"},
+				        {"perfect_gbp", "Perfect hindsight"},
+				        {"scored_at_utc", "Scored at (UTC)"}}),
+				    InUtc = Table.TransformColumns(Renamed, {
+				        {"Decided at (UTC)", each DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type datetime},
+				        {"Scored at (UTC)", each DateTimeZone.RemoveZone(DateTimeZone.ToUtc(_)), type datetime}})
+				in
+				    InUtc
+
+	annotation PBI_ResultType = Table
+

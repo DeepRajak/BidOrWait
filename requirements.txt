@@ -1,0 +1,15 @@
+numpy
+pandas
+pyarrow
+requests
+duckdb
+scikit-learn
+lightgbm
+scipy
+matplotlib
+notebook
+ipykernel
+nbformat
+nbconvert
+tzdata
+pytest
